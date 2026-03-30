@@ -1,0 +1,1929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ReLeaf Pakistan — Corporate Tree Plantation Services</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <style>
+    :root {
+      --forest:    #0D2B1E;
+      --deep:      #1B4332;
+      --mid:       #2D6A4F;
+      --leaf:      #52B788;
+      --light-leaf:#74C69D;
+      --cream:     #F5F0E8;
+      --warm:      #EAE3D2;
+      --muted:     #B8B0A0;
+      --white:     #FFFFFF;
+      --gold:      #C9A84C;
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--forest);
+      overflow-x: hidden;
+    }
+
+    /* ========== SCROLLBAR ========== */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--forest); }
+    ::-webkit-scrollbar-thumb { background: var(--leaf); border-radius: 3px; }
+
+    /* ========== NAV ========== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 0 60px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.4s ease;
+    }
+    nav.scrolled {
+      background: rgba(13, 43, 30, 0.97);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 2px 30px rgba(0,0,0,0.3);
+      height: 68px;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .nav-logo-icon {
+      font-size: 28px;
+      color: var(--leaf);
+    }
+    .nav-logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--cream);
+      letter-spacing: 0.5px;
+    }
+    .nav-logo-text span { color: var(--leaf); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: rgba(245,240,232,0.8);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      transition: color 0.3s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--leaf);
+      transition: width 0.3s;
+    }
+    .nav-links a:hover { color: var(--cream); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta {
+      background: var(--leaf);
+      color: var(--forest) !important;
+      padding: 10px 24px !important;
+      border-radius: 6px;
+      font-weight: 600 !important;
+      transition: background 0.3s, transform 0.2s !important;
+    }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover { background: var(--light-leaf) !important; transform: translateY(-1px); }
+
+    /* ========== HERO ========== */
+    #hero {
+      position: relative;
+      width: 100%; height: 100vh;
+      min-height: 700px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1448375240586-882707db888b?w=1800&q=80');
+      background-size: cover;
+      background-position: center 30%;
+      filter: brightness(0.45) saturate(1.2);
+      transform: scale(1.05);
+      animation: heroZoom 20s ease-in-out infinite alternate;
+    }
+    @keyframes heroZoom {
+      from { transform: scale(1.05); }
+      to   { transform: scale(1.12); }
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(160deg, rgba(13,43,30,0.88) 0%, rgba(0,0,0,0.6) 60%, rgba(13,43,30,0.75) 100%);
+    }
+    .hero-content {
+      position: relative; z-index: 5;
+      text-align: center;
+      max-width: 860px;
+      padding: 0 24px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(82,183,136,0.15);
+      border: 1px solid rgba(82,183,136,0.4);
+      color: var(--light-leaf);
+      padding: 8px 20px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+      animation: fadeUp 0.8s ease both;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(42px, 6vw, 76px);
+      font-weight: 700;
+      color: var(--cream);
+      line-height: 1.1;
+      margin-bottom: 22px;
+      animation: fadeUp 0.8s 0.2s ease both;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--leaf);
+    }
+    .hero-subtitle {
+      font-size: 18px;
+      color: rgba(245,240,232,0.75);
+      line-height: 1.7;
+      max-width: 620px;
+      margin: 0 auto 40px;
+      font-weight: 300;
+      animation: fadeUp 0.8s 0.4s ease both;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeUp 0.8s 0.6s ease both;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--leaf);
+      color: var(--forest);
+      padding: 16px 36px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 15px;
+      text-decoration: none;
+      transition: all 0.3s;
+      box-shadow: 0 8px 24px rgba(82,183,136,0.35);
+    }
+    .btn-primary:hover {
+      background: var(--light-leaf);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(82,183,136,0.45);
+    }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--cream);
+      padding: 16px 36px;
+      border-radius: 8px;
+      font-weight: 500;
+      font-size: 15px;
+      text-decoration: none;
+      border: 1px solid rgba(245,240,232,0.3);
+      transition: all 0.3s;
+    }
+    .btn-ghost:hover {
+      border-color: var(--leaf);
+      color: var(--leaf);
+      transform: translateY(-2px);
+    }
+    .hero-stats {
+      position: absolute;
+      bottom: 48px; left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      display: flex;
+      gap: 60px;
+      animation: fadeUp 0.8s 0.8s ease both;
+    }
+    .hero-stat {
+      text-align: center;
+    }
+    .hero-stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 38px;
+      font-weight: 700;
+      color: var(--leaf);
+      line-height: 1;
+    }
+    .hero-stat-label {
+      font-size: 12px;
+      color: rgba(245,240,232,0.6);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+    .hero-scroll {
+      position: absolute;
+      bottom: 32px; right: 60px;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(245,240,232,0.5);
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      animation: fadeUp 1s 1s ease both;
+    }
+    .scroll-line {
+      width: 1px; height: 48px;
+      background: linear-gradient(to bottom, rgba(82,183,136,0.6), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.5; transform: scaleY(1); }
+      50% { opacity: 1; transform: scaleY(1.1); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ========== SECTION COMMONS ========== */
+    section { padding: 100px 0; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 60px; }
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--leaf);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .section-label::before {
+      content: '';
+      display: inline-block;
+      width: 24px; height: 1px;
+      background: var(--leaf);
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 700;
+      color: var(--forest);
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+    .section-title em { font-style: italic; color: var(--mid); }
+    .section-desc {
+      font-size: 17px;
+      color: #5a6e64;
+      line-height: 1.75;
+      max-width: 540px;
+    }
+
+    /* ========== ABOUT / MISSION ========== */
+    #mission {
+      background: var(--forest);
+      padding: 0;
+      overflow: hidden;
+    }
+    .mission-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 600px;
+    }
+    .mission-image {
+      position: relative;
+      overflow: hidden;
+    }
+    .mission-image img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: saturate(1.1) brightness(0.85);
+      transition: transform 0.8s ease;
+    }
+    .mission-image:hover img { transform: scale(1.03); }
+    .mission-image-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(90deg, transparent 60%, var(--forest) 100%);
+    }
+    .mission-content {
+      background: var(--forest);
+      padding: 80px 70px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .mission-content .section-title { color: var(--cream); }
+    .mission-content .section-desc { color: rgba(245,240,232,0.7); max-width: none; }
+    .mission-values {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 40px;
+    }
+    .value-card {
+      padding: 20px;
+      border: 1px solid rgba(82,183,136,0.2);
+      border-radius: 10px;
+      background: rgba(82,183,136,0.06);
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .value-card:hover {
+      border-color: rgba(82,183,136,0.5);
+      background: rgba(82,183,136,0.1);
+    }
+    .value-card-icon {
+      font-size: 22px;
+      color: var(--leaf);
+      margin-bottom: 10px;
+    }
+    .value-card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      color: var(--cream);
+      margin-bottom: 6px;
+    }
+    .value-card-text {
+      font-size: 13px;
+      color: rgba(245,240,232,0.6);
+      line-height: 1.6;
+    }
+
+    /* ========== PROBLEM ========== */
+    #problem {
+      background: var(--cream);
+    }
+    .problem-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .problem-visual {
+      position: relative;
+    }
+    .problem-stat-card {
+      background: var(--forest);
+      color: var(--cream);
+      padding: 36px 40px;
+      border-radius: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .problem-stat-card::before {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 180px; height: 180px;
+      border-radius: 50%;
+      background: rgba(82,183,136,0.08);
+    }
+    .problem-big-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 80px;
+      font-weight: 900;
+      color: var(--leaf);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .problem-num-desc {
+      font-size: 16px;
+      color: rgba(245,240,232,0.75);
+      line-height: 1.6;
+    }
+    .problem-mini-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .mini-stat {
+      background: rgba(82,183,136,0.1);
+      border: 1px solid rgba(82,183,136,0.2);
+      border-radius: 10px;
+      padding: 18px;
+    }
+    .mini-stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--leaf);
+    }
+    .mini-stat-label {
+      font-size: 12px;
+      color: rgba(245,240,232,0.6);
+      margin-top: 4px;
+    }
+    .problem-points {
+      list-style: none;
+      margin-top: 32px;
+    }
+    .problem-points li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(13,43,30,0.08);
+      font-size: 15px;
+      color: #3a5040;
+      line-height: 1.6;
+    }
+    .problem-points li i {
+      color: #e05050;
+      margin-top: 3px;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    /* ========== SERVICES / PACKAGES ========== */
+    #services {
+      background: var(--forest);
+      position: relative;
+      overflow: hidden;
+    }
+    #services::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--leaf), transparent);
+    }
+    .services-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    .services-header .section-title { color: var(--cream); }
+    .services-header .section-desc {
+      color: rgba(245,240,232,0.65);
+      margin: 0 auto;
+    }
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 70px;
+    }
+    .package-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(82,183,136,0.15);
+      border-radius: 16px;
+      padding: 40px 32px;
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .package-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: transparent;
+      transition: background 0.3s;
+    }
+    .package-card:hover {
+      border-color: rgba(82,183,136,0.5);
+      background: rgba(82,183,136,0.07);
+      transform: translateY(-6px);
+    }
+    .package-card:hover::after { background: var(--leaf); }
+    .package-card.featured {
+      border-color: var(--leaf);
+      background: rgba(82,183,136,0.1);
+    }
+    .package-card.featured::after { background: var(--leaf); }
+    .pkg-badge {
+      display: inline-block;
+      background: var(--leaf);
+      color: var(--forest);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+    }
+    .pkg-icon {
+      font-size: 36px;
+      color: var(--leaf);
+      margin-bottom: 16px;
+    }
+    .pkg-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      color: var(--cream);
+      margin-bottom: 6px;
+    }
+    .pkg-trees {
+      font-size: 13px;
+      color: rgba(245,240,232,0.5);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .pkg-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 40px;
+      font-weight: 700;
+      color: var(--cream);
+      margin-bottom: 6px;
+      line-height: 1;
+    }
+    .pkg-price span {
+      font-size: 16px;
+      color: rgba(245,240,232,0.5);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 400;
+    }
+    .pkg-tagline {
+      font-size: 13px;
+      color: rgba(245,240,232,0.55);
+      margin-bottom: 28px;
+      line-height: 1.5;
+    }
+    .pkg-features {
+      list-style: none;
+      margin-bottom: 32px;
+    }
+    .pkg-features li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: rgba(245,240,232,0.75);
+      padding: 7px 0;
+    }
+    .pkg-features li i {
+      color: var(--leaf);
+      font-size: 12px;
+      width: 14px;
+    }
+    .pkg-btn {
+      display: block;
+      text-align: center;
+      padding: 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    .pkg-btn-outline {
+      border: 1px solid rgba(82,183,136,0.4);
+      color: var(--leaf);
+    }
+    .pkg-btn-outline:hover {
+      background: var(--leaf);
+      color: var(--forest);
+      border-color: var(--leaf);
+    }
+    .pkg-btn-filled {
+      background: var(--leaf);
+      color: var(--forest);
+    }
+    .pkg-btn-filled:hover {
+      background: var(--light-leaf);
+      transform: translateY(-1px);
+    }
+
+    /* add-on services below packages */
+    .addons-title {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      color: var(--cream);
+      margin-bottom: 32px;
+    }
+    .addons-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+    }
+    .addon-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(82,183,136,0.12);
+      border-radius: 12px;
+      padding: 24px 16px;
+      text-align: center;
+      transition: all 0.3s;
+    }
+    .addon-card:hover {
+      background: rgba(82,183,136,0.08);
+      border-color: rgba(82,183,136,0.35);
+      transform: translateY(-4px);
+    }
+    .addon-icon {
+      font-size: 28px;
+      color: var(--leaf);
+      margin-bottom: 12px;
+    }
+    .addon-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      color: var(--cream);
+      margin-bottom: 6px;
+    }
+    .addon-desc {
+      font-size: 12px;
+      color: rgba(245,240,232,0.5);
+      line-height: 1.5;
+    }
+
+    /* ========== HOW IT WORKS ========== */
+    #process {
+      background: var(--cream);
+    }
+    .process-header {
+      text-align: center;
+      margin-bottom: 70px;
+    }
+    .process-header .section-desc {
+      margin: 0 auto;
+    }
+    .process-timeline {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0;
+    }
+    .process-timeline::before {
+      content: '';
+      position: absolute;
+      top: 36px; left: 10%; right: 10%;
+      height: 1px;
+      background: linear-gradient(90deg, var(--leaf), rgba(82,183,136,0.2));
+      z-index: 0;
+    }
+    .process-step {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0 12px;
+    }
+    .step-circle {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: var(--forest);
+      border: 2px solid var(--leaf);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      font-size: 22px;
+      color: var(--leaf);
+      transition: all 0.3s;
+      position: relative;
+    }
+    .step-circle::before {
+      content: attr(data-num);
+      position: absolute;
+      top: -8px; right: -8px;
+      width: 22px; height: 22px;
+      background: var(--leaf);
+      border-radius: 50%;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--forest);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .process-step:hover .step-circle {
+      background: var(--leaf);
+      color: var(--forest);
+    }
+    .step-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      color: var(--forest);
+      margin-bottom: 8px;
+    }
+    .step-desc {
+      font-size: 13px;
+      color: #6a8070;
+      line-height: 1.6;
+    }
+
+    /* ========== IMPACT ========== */
+    #impact {
+      background: linear-gradient(160deg, #0D2B1E 0%, #1B4332 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    #impact::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle at 20% 50%, rgba(82,183,136,0.08) 0%, transparent 60%),
+                        radial-gradient(circle at 80% 20%, rgba(82,183,136,0.06) 0%, transparent 50%);
+    }
+    .impact-header {
+      text-align: center;
+      margin-bottom: 60px;
+      position: relative;
+    }
+    .impact-header .section-title { color: var(--cream); }
+    .impact-header .section-desc {
+      color: rgba(245,240,232,0.6);
+      margin: 0 auto;
+    }
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+      background: rgba(82,183,136,0.1);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 60px;
+      position: relative;
+    }
+    .impact-metric {
+      background: rgba(13,43,30,0.8);
+      padding: 50px 30px;
+      text-align: center;
+      transition: background 0.3s;
+    }
+    .impact-metric:hover { background: rgba(82,183,136,0.1); }
+    .impact-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 56px;
+      font-weight: 700;
+      color: var(--leaf);
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+    .impact-label {
+      font-size: 13px;
+      color: rgba(245,240,232,0.6);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      line-height: 1.5;
+    }
+    .impact-quote {
+      text-align: center;
+      position: relative;
+    }
+    .impact-quote-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-style: italic;
+      color: var(--cream);
+      max-width: 700px;
+      margin: 0 auto 20px;
+      line-height: 1.5;
+    }
+    .impact-quote-text::before {
+      content: '"';
+      font-size: 80px;
+      color: var(--leaf);
+      opacity: 0.3;
+      display: block;
+      line-height: 0.6;
+      margin-bottom: 16px;
+    }
+    .impact-quote-attr {
+      font-size: 13px;
+      color: rgba(245,240,232,0.5);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* ========== WHY US ========== */
+    #why {
+      background: var(--cream);
+    }
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .why-image-wrap {
+      position: relative;
+    }
+    .why-image-wrap img {
+      width: 100%;
+      height: 520px;
+      object-fit: cover;
+      border-radius: 16px;
+    }
+    .why-float-card {
+      position: absolute;
+      bottom: -24px; right: -24px;
+      background: var(--forest);
+      color: var(--cream);
+      padding: 24px 28px;
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    }
+    .why-float-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 40px;
+      font-weight: 700;
+      color: var(--leaf);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .why-float-label {
+      font-size: 13px;
+      color: rgba(245,240,232,0.65);
+    }
+    .why-reasons {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      margin-top: 40px;
+    }
+    .reason-item {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+    .reason-icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      background: rgba(13,43,30,0.07);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--mid);
+      font-size: 18px;
+      flex-shrink: 0;
+      transition: all 0.3s;
+    }
+    .reason-item:hover .reason-icon {
+      background: var(--forest);
+      color: var(--leaf);
+    }
+    .reason-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      color: var(--forest);
+      margin-bottom: 6px;
+    }
+    .reason-desc {
+      font-size: 14px;
+      color: #5a6e64;
+      line-height: 1.65;
+    }
+
+    /* ========== TESTIMONIALS ========== */
+    #testimonials {
+      background: var(--forest);
+      padding: 100px 0;
+    }
+    .testimonials-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    .testimonials-header .section-title { color: var(--cream); }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .testimonial-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(82,183,136,0.12);
+      border-radius: 16px;
+      padding: 36px;
+      transition: all 0.3s;
+    }
+    .testimonial-card:hover {
+      border-color: rgba(82,183,136,0.35);
+      background: rgba(82,183,136,0.07);
+      transform: translateY(-4px);
+    }
+    .testimonial-stars {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 20px;
+    }
+    .testimonial-stars i { color: var(--gold); font-size: 14px; }
+    .testimonial-text {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 16px;
+      color: rgba(245,240,232,0.85);
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .author-avatar {
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--mid), var(--leaf));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      color: var(--cream);
+      font-weight: 700;
+    }
+    .author-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--cream);
+    }
+    .author-title {
+      font-size: 12px;
+      color: rgba(245,240,232,0.5);
+      margin-top: 2px;
+    }
+
+    /* ========== CSR / PARTNERS ========== */
+    #csr {
+      background: var(--cream);
+    }
+    .csr-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .csr-content .section-desc { max-width: none; }
+    .csr-benefits {
+      margin-top: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .csr-benefit {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 18px;
+      background: rgba(13,43,30,0.05);
+      border-radius: 10px;
+      border-left: 3px solid var(--leaf);
+      font-size: 14px;
+      color: var(--forest);
+      transition: background 0.3s;
+    }
+    .csr-benefit:hover { background: rgba(13,43,30,0.09); }
+    .csr-benefit i { color: var(--leaf); font-size: 16px; width: 20px; flex-shrink: 0; }
+    .csr-visual {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .csr-img-card {
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+    }
+    .csr-img-card img {
+      width: 100%; height: 200px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s;
+    }
+    .csr-img-card:hover img { transform: scale(1.05); }
+    .csr-img-card:first-child {
+      grid-column: 1 / -1;
+    }
+    .csr-img-card:first-child img { height: 260px; }
+
+    /* ========== CONTACT / CTA ========== */
+    #contact {
+      background: var(--forest);
+      position: relative;
+      overflow: hidden;
+    }
+    #contact::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=1800&q=60');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.08;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      position: relative;
+    }
+    .contact-info .section-title { color: var(--cream); }
+    .contact-info .section-desc { color: rgba(245,240,232,0.65); max-width: none; }
+    .contact-details {
+      margin-top: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      color: rgba(245,240,232,0.8);
+      font-size: 15px;
+    }
+    .contact-detail-icon {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      background: rgba(82,183,136,0.15);
+      border: 1px solid rgba(82,183,136,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--leaf);
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .contact-form {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(82,183,136,0.15);
+      border-radius: 20px;
+      padding: 44px;
+    }
+    .form-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      color: var(--cream);
+      margin-bottom: 28px;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.6);
+      margin-bottom: 8px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(82,183,136,0.2);
+      border-radius: 8px;
+      padding: 14px 16px;
+      color: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(245,240,232,0.3); }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--leaf); }
+    .form-group select option { background: var(--forest); color: var(--cream); }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-submit {
+      width: 100%;
+      background: var(--leaf);
+      color: var(--forest);
+      border: none;
+      padding: 16px;
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .form-submit:hover {
+      background: var(--light-leaf);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(82,183,136,0.3);
+    }
+
+    /* ========== FOOTER ========== */
+    footer {
+      background: #060F0A;
+      padding: 60px 0 32px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+    .footer-brand .nav-logo {
+      margin-bottom: 16px;
+      display: inline-flex;
+    }
+    .footer-desc {
+      font-size: 14px;
+      color: rgba(245,240,232,0.5);
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+    .footer-socials {
+      display: flex;
+      gap: 12px;
+    }
+    .social-btn {
+      width: 38px; height: 38px;
+      border-radius: 8px;
+      background: rgba(82,183,136,0.1);
+      border: 1px solid rgba(82,183,136,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(245,240,232,0.6);
+      font-size: 15px;
+      transition: all 0.3s;
+      text-decoration: none;
+    }
+    .social-btn:hover {
+      background: var(--leaf);
+      color: var(--forest);
+      border-color: var(--leaf);
+    }
+    .footer-col-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      color: var(--cream);
+      margin-bottom: 20px;
+    }
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .footer-links a {
+      text-decoration: none;
+      font-size: 14px;
+      color: rgba(245,240,232,0.5);
+      transition: color 0.3s;
+    }
+    .footer-links a:hover { color: var(--leaf); }
+    .footer-bottom {
+      border-top: 1px solid rgba(82,183,136,0.1);
+      padding-top: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-copy {
+      font-size: 13px;
+      color: rgba(245,240,232,0.35);
+    }
+    .footer-copy span { color: var(--leaf); }
+    .footer-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: rgba(245,240,232,0.35);
+    }
+    .footer-badge i { color: var(--leaf); }
+
+    /* ========== FLOATING CTA ========== */
+    .floating-cta {
+      position: fixed;
+      bottom: 30px; right: 30px;
+      z-index: 900;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: flex-end;
+    }
+    .float-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--forest);
+      color: var(--cream);
+      border: 1px solid rgba(82,183,136,0.3);
+      padding: 12px 20px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      transition: all 0.3s;
+    }
+    .float-btn:hover {
+      background: var(--leaf);
+      color: var(--forest);
+      border-color: var(--leaf);
+    }
+    .float-btn i { color: var(--leaf); }
+    .float-btn:hover i { color: var(--forest); }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 1024px) {
+      nav { padding: 0 32px; }
+      .container { padding: 0 32px; }
+      .packages-grid { grid-template-columns: 1fr 1fr; }
+      .addons-grid { grid-template-columns: repeat(3, 1fr); }
+      .mission-grid { grid-template-columns: 1fr; }
+      .mission-image { height: 380px; }
+      .impact-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .container { padding: 0 20px; }
+      .nav-links { display: none; }
+      .problem-grid, .why-grid, .csr-grid, .contact-grid { grid-template-columns: 1fr; }
+      .packages-grid { grid-template-columns: 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .process-timeline { grid-template-columns: 1fr; }
+      .process-timeline::before { display: none; }
+      .hero-stats { gap: 30px; }
+      .addons-grid { grid-template-columns: repeat(2, 1fr); }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ============================== NAV ============================== -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">
+    <i class="fas fa-leaf nav-logo-icon"></i>
+    <span class="nav-logo-text">ReLeaf <span>Pakistan</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#mission">Our Mission</a></li>
+    <li><a href="#services">Packages</a></li>
+    <li><a href="#process">How It Works</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#csr">For Corporates</a></li>
+    <li><a href="#contact" class="nav-cta"><i class="fas fa-seedling"></i> Get Started</a></li>
+  </ul>
+</nav>
+
+<!-- ============================== HERO ============================== -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <i class="fas fa-leaf"></i>
+      Pakistan's First Structured Corporate Tree Plantation Service
+    </div>
+    <h1 class="hero-title">
+      We plant <em>real trees.</em><br/>
+      You build <em>real impact.</em>
+    </h1>
+    <p class="hero-subtitle">
+      End-to-end tree plantation packages for businesses — with professional maintenance, brand visibility, and measurable environmental results. Together, we make Karachi greener.
+    </p>
+    <div class="hero-actions">
+      <a href="#services" class="btn-primary">
+        <i class="fas fa-seedling"></i> Explore Packages
+      </a>
+      <a href="#process" class="btn-ghost">
+        <i class="fas fa-play-circle"></i> How It Works
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-num">47°C</div>
+      <div class="hero-stat-label">Karachi Peak Temp</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">5%</div>
+      <div class="hero-stat-label">Tree Cover Left</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">800+</div>
+      <div class="hero-stat-label">Target Companies</div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ============================== MISSION ============================== -->
+<section id="mission">
+  <div class="mission-grid">
+    <div class="mission-image">
+      <img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?w=900&q=80" alt="Tree plantation in Pakistan"/>
+      <div class="mission-image-overlay"></div>
+    </div>
+    <div class="mission-content">
+      <div class="section-label">Our Purpose</div>
+      <h2 class="section-title">Karachi is losing its green — we're giving it back.</h2>
+      <p class="section-desc">
+        Rapid urbanisation has stripped Karachi of over 95% of its tree cover, pushing temperatures to record highs. ReLeaf Pakistan bridges the gap between businesses that want to act and the environmental infrastructure needed to make it real.
+      </p>
+      <div class="mission-values">
+        <div class="value-card">
+          <div class="value-card-icon"><i class="fas fa-tree"></i></div>
+          <div class="value-card-title">Real Trees, Real Ground</div>
+          <div class="value-card-text">Every tree is physically planted, geo-tagged, and maintained by our team.</div>
+        </div>
+        <div class="value-card">
+          <div class="value-card-icon"><i class="fas fa-handshake"></i></div>
+          <div class="value-card-title">Corporate Partnerships</div>
+          <div class="value-card-text">We make CSR simple — one package, full execution.</div>
+        </div>
+        <div class="value-card">
+          <div class="value-card-icon"><i class="fas fa-chart-bar"></i></div>
+          <div class="value-card-title">Measurable Impact</div>
+          <div class="value-card-text">Monthly reports, survival rates, CO₂ offset data delivered to you.</div>
+        </div>
+        <div class="value-card">
+          <div class="value-card-icon"><i class="fas fa-bullhorn"></i></div>
+          <div class="value-card-title">Brand Visibility</div>
+          <div class="value-card-text">Your logo in the forest — banners, social media coverage, certificates.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== PROBLEM ============================== -->
+<section id="problem">
+  <div class="container">
+    <div class="problem-grid">
+      <div>
+        <div class="section-label">The Crisis</div>
+        <h2 class="section-title">Karachi is one of the world's <em>least forested</em> megacities.</h2>
+        <p class="section-desc">
+          With a population of 20 million and barely 5% tree cover, Karachi suffers extreme heat, air pollution, and flash floods. Businesses bear direct costs — employee health, energy bills, reputation. The city needs trees now.
+        </p>
+        <ul class="problem-points">
+          <li><i class="fas fa-times-circle"></i> Peak temperatures above 47°C causing hundreds of heat-related deaths annually</li>
+          <li><i class="fas fa-times-circle"></i> Air quality index regularly in "unhealthy" range, impacting worker productivity</li>
+          <li><i class="fas fa-times-circle"></i> Fewer than 1 tree per 7 residents — WHO recommends 9 trees per person</li>
+          <li><i class="fas fa-times-circle"></i> Existing plantation drives lack maintenance — up to 70% of planted trees die</li>
+          <li><i class="fas fa-times-circle"></i> Companies have CSR budgets but no reliable local environmental partner</li>
+        </ul>
+      </div>
+      <div class="problem-visual">
+        <div class="problem-stat-card">
+          <div class="problem-big-num">95%</div>
+          <div class="problem-num-desc">of Karachi's original tree cover has been lost to urban development over the past five decades.</div>
+          <div class="problem-mini-stats">
+            <div class="mini-stat">
+              <div class="mini-stat-num">47°C</div>
+              <div class="mini-stat-label">Peak Temp Recorded</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-num">20M+</div>
+              <div class="mini-stat-label">People Affected</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-num">70%</div>
+              <div class="mini-stat-label">Trees Die Without Care</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-num">₨0</div>
+              <div class="mini-stat-label">Structured Service Existed Before Us</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== SERVICES ============================== -->
+<section id="services">
+  <div class="container">
+    <div class="services-header">
+      <div class="section-label" style="justify-content:center; color:var(--leaf);">Plantation Packages</div>
+      <h2 class="section-title" style="color:var(--cream);">Choose your <em style="color:var(--light-leaf);">green commitment</em></h2>
+      <p class="section-desc" style="color:rgba(245,240,232,0.65); margin:0 auto;">
+        Every package includes professional plantation, 12-month maintenance, progress reporting, and brand visibility. Pick the scale that fits your budget.
+      </p>
+    </div>
+
+    <div class="packages-grid">
+      <!-- Starter -->
+      <div class="package-card">
+        <div class="pkg-icon"><i class="fas fa-seedling"></i></div>
+        <div class="pkg-name">Sapling</div>
+        <div class="pkg-trees">100 Trees</div>
+        <div class="pkg-price">PKR 175K <span>/ package</span></div>
+        <div class="pkg-tagline">Ideal for SMEs and first-time CSR initiatives.</div>
+        <ul class="pkg-features">
+          <li><i class="fas fa-check"></i> 100 trees planted & geo-tagged</li>
+          <li><i class="fas fa-check"></i> 12-month watering & care</li>
+          <li><i class="fas fa-check"></i> 1 company banner at site</li>
+          <li><i class="fas fa-check"></i> Monthly photo reports</li>
+          <li><i class="fas fa-check"></i> Digital CSR certificate</li>
+          <li><i class="fas fa-check"></i> 2 social media posts</li>
+        </ul>
+        <a href="#contact" class="pkg-btn pkg-btn-outline">Get Started</a>
+      </div>
+
+      <!-- Growth — Featured -->
+      <div class="package-card featured">
+        <div class="pkg-badge">Most Popular</div>
+        <div class="pkg-icon"><i class="fas fa-tree"></i></div>
+        <div class="pkg-name">Forest</div>
+        <div class="pkg-trees">200 Trees</div>
+        <div class="pkg-price">PKR 330K <span>/ package</span></div>
+        <div class="pkg-tagline">The most popular choice for mid-sized businesses.</div>
+        <ul class="pkg-features">
+          <li><i class="fas fa-check"></i> 200 trees planted & geo-tagged</li>
+          <li><i class="fas fa-check"></i> 12-month dedicated maintenance</li>
+          <li><i class="fas fa-check"></i> 2 branded banners at site</li>
+          <li><i class="fas fa-check"></i> Bi-monthly video reports</li>
+          <li><i class="fas fa-check"></i> Framed CSR certificate</li>
+          <li><i class="fas fa-check"></i> 4 social media posts</li>
+          <li><i class="fas fa-check"></i> CO₂ offset calculation report</li>
+          <li><i class="fas fa-check"></i> Site visit for your team</li>
+        </ul>
+        <a href="#contact" class="pkg-btn pkg-btn-filled">Get Started</a>
+      </div>
+
+      <!-- Enterprise -->
+      <div class="package-card">
+        <div class="pkg-icon"><i class="fas fa-mountain"></i></div>
+        <div class="pkg-name">Canopy</div>
+        <div class="pkg-trees">500+ Trees</div>
+        <div class="pkg-price">PKR 750K+ <span>/ package</span></div>
+        <div class="pkg-tagline">Enterprise-grade impact with full white-glove service.</div>
+        <ul class="pkg-features">
+          <li><i class="fas fa-check"></i> 500+ trees, custom species selection</li>
+          <li><i class="fas fa-check"></i> Dedicated site manager</li>
+          <li><i class="fas fa-check"></i> Full branded signage & landscaping</li>
+          <li><i class="fas fa-check"></i> Monthly video documentaries</li>
+          <li><i class="fas fa-check"></i> Public press release support</li>
+          <li><i class="fas fa-check"></i> Annual impact event / plantation day</li>
+          <li><i class="fas fa-check"></i> Custom CSR report for stakeholders</li>
+          <li><i class="fas fa-check"></i> Employee engagement session</li>
+        </ul>
+        <a href="#contact" class="pkg-btn pkg-btn-outline">Get Quote</a>
+      </div>
+    </div>
+
+    <!-- Add-ons -->
+    <div class="addons-title">Add-On Services</div>
+    <div class="addons-grid">
+      <div class="addon-card">
+        <div class="addon-icon"><i class="fas fa-camera"></i></div>
+        <div class="addon-name">Photography Day</div>
+        <div class="addon-desc">Professional shoot of your team planting trees for PR use.</div>
+      </div>
+      <div class="addon-card">
+        <div class="addon-icon"><i class="fas fa-film"></i></div>
+        <div class="addon-name">Mini Documentary</div>
+        <div class="addon-desc">60-second brand film about your green initiative.</div>
+      </div>
+      <div class="addon-card">
+        <div class="addon-icon"><i class="fas fa-users"></i></div>
+        <div class="addon-name">Team Plantation Day</div>
+        <div class="addon-desc">Bring your employees for a hands-on volunteering event.</div>
+      </div>
+      <div class="addon-card">
+        <div class="addon-icon"><i class="fas fa-map-marker-alt"></i></div>
+        <div class="addon-name">Named Grove</div>
+        <div class="addon-desc">A dedicated grove named after your company permanently.</div>
+      </div>
+      <div class="addon-card">
+        <div class="addon-icon"><i class="fas fa-certificate"></i></div>
+        <div class="addon-name">CSR Report Design</div>
+        <div class="addon-desc">Professionally designed annual CSR report for stakeholders.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== PROCESS ============================== -->
+<section id="process">
+  <div class="container">
+    <div class="process-header">
+      <div class="section-label" style="justify-content:center;">How It Works</div>
+      <h2 class="section-title" style="text-align:center;">From handshake to <em>growing forest</em></h2>
+      <p class="section-desc" style="margin:0 auto; text-align:center;">
+        We handle every step — so you can focus on your business while your trees take root.
+      </p>
+    </div>
+    <div class="process-timeline">
+      <div class="process-step">
+        <div class="step-circle" data-num="1"><i class="fas fa-comments"></i></div>
+        <div class="step-title">Consultation</div>
+        <div class="step-desc">We learn your goals, budget, and preferred location for maximum impact.</div>
+      </div>
+      <div class="process-step">
+        <div class="step-circle" data-num="2"><i class="fas fa-file-signature"></i></div>
+        <div class="step-title">Proposal & Sign-Off</div>
+        <div class="step-desc">You receive a detailed proposal, agree on timeline, and confirm your package.</div>
+      </div>
+      <div class="process-step">
+        <div class="step-circle" data-num="3"><i class="fas fa-map"></i></div>
+        <div class="step-title">Site Preparation</div>
+        <div class="step-desc">Our team selects land, prepares soil, and installs your branding materials.</div>
+      </div>
+      <div class="process-step">
+        <div class="step-circle" data-num="4"><i class="fas fa-tree"></i></div>
+        <div class="step-title">Plantation Drive</div>
+        <div class="step-desc">Trees are planted, geo-tagged, and photographed. Optional: your team joins!</div>
+      </div>
+      <div class="process-step">
+        <div class="step-circle" data-num="5"><i class="fas fa-chart-line"></i></div>
+        <div class="step-title">Ongoing Reporting</div>
+        <div class="step-desc">Monthly updates on survival rates, growth, and your environmental impact delivered to your inbox.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== IMPACT ============================== -->
+<section id="impact">
+  <div class="container">
+    <div class="impact-header">
+      <div class="section-label" style="justify-content:center;">Our Impact</div>
+      <h2 class="section-title">Numbers that <em style="color:var(--light-leaf);">matter</em></h2>
+      <p class="section-desc">Tracking real environmental change — one tree at a time.</p>
+    </div>
+    <div class="impact-grid">
+      <div class="impact-metric">
+        <div class="impact-num">0+</div>
+        <div class="impact-label">Trees Planted<br/>& Maintained</div>
+      </div>
+      <div class="impact-metric">
+        <div class="impact-num">0%</div>
+        <div class="impact-label">Tree Survival<br/>Rate</div>
+      </div>
+      <div class="impact-metric">
+        <div class="impact-num">0T</div>
+        <div class="impact-label">CO₂ Offset<br/>per Year</div>
+      </div>
+      <div class="impact-metric">
+        <div class="impact-num">0</div>
+        <div class="impact-label">Corporate<br/>Partners</div>
+      </div>
+    </div>
+    <div class="impact-quote">
+      <p class="impact-quote-text">
+        Pakistan is among the world's most climate-vulnerable nations — yet every tree we plant is a step toward resilience.
+      </p>
+      <div class="impact-quote-attr">ReLeaf Pakistan — Environmental Impact Report 2024</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== WHY US ============================== -->
+<section id="why">
+  <div class="container">
+    <div class="why-grid">
+      <div class="why-image-wrap">
+        <img src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=800&q=80" alt="Tree maintenance team"/>
+        <div class="why-float-card">
+          <div class="why-float-num">85%</div>
+          <div class="why-float-label">Average survival rate<br/>vs 30% industry norm</div>
+        </div>
+      </div>
+      <div>
+        <div class="section-label">Why ReLeaf</div>
+        <h2 class="section-title">More than a drive — a <em>full-service partnership</em></h2>
+        <p class="section-desc">
+          Most tree-planting events plant and forget. We maintain every tree for 12 months, provide data you can actually use in your CSR reports, and make your brand visible throughout.
+        </p>
+        <div class="why-reasons">
+          <div class="reason-item">
+            <div class="reason-icon"><i class="fas fa-shield-alt"></i></div>
+            <div>
+              <div class="reason-title">Guaranteed Survival Rate</div>
+              <div class="reason-desc">We replace any tree that dies within the contract period at no extra cost. Our 85% survival rate is the highest in Pakistan.</div>
+            </div>
+          </div>
+          <div class="reason-item">
+            <div class="reason-icon"><i class="fas fa-map-pin"></i></div>
+            <div>
+              <div class="reason-title">Geo-Tagged Every Tree</div>
+              <div class="reason-desc">Every single tree gets a GPS tag. You can track your forest's growth on our dashboard in real time.</div>
+            </div>
+          </div>
+          <div class="reason-item">
+            <div class="reason-icon"><i class="fas fa-award"></i></div>
+            <div>
+              <div class="reason-title">CSR-Ready Documentation</div>
+              <div class="reason-desc">We provide everything your ESG and CSR team needs — reports, certificates, media assets, impact data.</div>
+            </div>
+          </div>
+          <div class="reason-item">
+            <div class="reason-icon"><i class="fas fa-heart"></i></div>
+            <div>
+              <div class="reason-title">Local Roots, National Vision</div>
+              <div class="reason-desc">We're from Karachi — we understand the land, the climate, and the need. Every rupee stays in Pakistan.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================== CSR ============================== -->
+<section id="csr">
+  <div class="container">
+    <div class="csr-grid">
+      <div class="csr-content">
+        <div class="section-label">For Corporates</div>
+        <h2 class="section-title">Turn your CSR budget into <em>visible, lasting impact</em></h2>
+        <p class="section-desc">
+          Companies across Pakistan are under growing pressure from investors, regulators, and customers to demonstrate environmental responsibility. ReLeaf gives you a credible, documented, and visible path to do exactly that — without the operational headache.
+        </p>
+        <div class="csr-benefits">
+          <div class="csr-benefit"><i class="fas fa-check-circle"></i> Satisfies environmental CSR requirements under SECP guidelines</div>
+          <div class="csr-benefit"><i class="fas fa-check-circle"></i> Boost employee morale with meaningful team activities</div>
+          <div class="csr-benefit"><i class="fas fa-check-circle"></i> Improve brand perception with the growing eco-conscious consumer base</div>
+          <div class="csr-benefit"><i class="fas fa-check-circle"></i> Media-ready content for your PR and communications team</div>
+          <div class="csr-benefit"><i class="fas fa-check-circle"></i> Offset carbon footprint with verifiable CO₂ data</div>
+          <div class="csr-benefit"><i class="fas fa-check-circle"></i> Recognised in ReLeaf Pakistan's corporate impact directory</div>
+        </div>
+      </div>
+      <div class="csr-visual">
+        <div class="csr-img-card">
+          <img src="https://images.unsplash.com/photo-1497436072909-60f360e1d4b1?w=700&q=80" alt="Forest canopy"/>
+        </div>
+        <div class="csr-img-card">
+          <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=400&q=80" alt="Tree planting"/>
+        </div>
+        <div class="csr-img-card">
+          <img src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?w=400&q=80" alt="Green city"/>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== CONTACT ============================== -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="section-label" style="color:var(--leaf);">Get In Touch</div>
+        <h2 class="section-title">Ready to start your <em style="color:var(--light-leaf);">green journey?</em></h2>
+        <p class="section-desc">
+          Leave us your details and our team will get back to you within 24 hours with a tailored package proposal. No commitment required.
+        </p>
+        <div class="contact-details">
+          <div class="contact-detail">
+            <div class="contact-detail-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div>Karachi, Sindh, Pakistan</div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon"><i class="fas fa-envelope"></i></div>
+            <div>hello@releafpakistan.com</div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon"><i class="fas fa-phone"></i></div>
+            <div>+92 300 000 0000</div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon"><i class="fab fa-instagram"></i></div>
+            <div>@releafpakistan</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <div class="form-title">Request a Proposal</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Company Name</label>
+            <input type="text" placeholder="e.g. Karachi Industries Ltd."/>
+          </div>
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" placeholder="e.g. Ahmed Khan"/>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="hello@company.com"/>
+          </div>
+          <div class="form-group">
+            <label>Phone</label>
+            <input type="tel" placeholder="+92 300 000 0000"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Package Interest</label>
+          <select>
+            <option value="">Select a package...</option>
+            <option>Sapling — 100 Trees (PKR 80K)</option>
+            <option>Forest — 200 Trees (PKR 140K)</option>
+            <option>Canopy — 500+ Trees (PKR 300K+)</option>
+            <option>Custom Package</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Tell us about your CSR goals or any specific requirements..."></textarea>
+        </div>
+        <button class="form-submit">
+          <i class="fas fa-paper-plane"></i>&nbsp; Send Request
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== FOOTER ============================== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#hero" class="nav-logo">
+          <i class="fas fa-leaf nav-logo-icon"></i>
+          <span class="nav-logo-text">ReLeaf <span>Pakistan</span></span>
+        </a>
+        <p class="footer-desc">
+          Pakistan's first structured corporate tree-plantation service. We plant trees, maintain them, and help businesses build a genuine green legacy in Karachi.
+        </p>
+        <div class="footer-socials">
+          <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Quick Links</div>
+        <ul class="footer-links">
+          <li><a href="#mission">Our Mission</a></li>
+          <li><a href="#problem">The Problem</a></li>
+          <li><a href="#services">Packages</a></li>
+          <li><a href="#process">How It Works</a></li>
+          <li><a href="#impact">Impact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Services</div>
+        <ul class="footer-links">
+          <li><a href="#services">Sapling Package</a></li>
+          <li><a href="#services">Forest Package</a></li>
+          <li><a href="#services">Canopy Package</a></li>
+          <li><a href="#services">Photography Day</a></li>
+          <li><a href="#services">Team Events</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Corporate</div>
+        <ul class="footer-links">
+          <li><a href="#csr">CSR Solutions</a></li>
+          <li><a href="#why">Why ReLeaf</a></li>
+          <li><a href="#testimonials">Partners</a></li>
+          <li><a href="#contact">Get a Quote</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">
+        © 2024 <span>ReLeaf Pakistan</span>. All rights reserved. Making Karachi greener, one tree at a time.
+      </div>
+      <div class="footer-badge">
+        <i class="fas fa-leaf"></i>
+        Carbon-neutral company
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================== FLOATING CTA ============================== -->
+<div class="floating-cta">
+  <a href="#contact" class="float-btn">
+    <i class="fas fa-seedling"></i> Get Your Package
+  </a>
+</div>
+
+<!-- ============================== SCRIPTS ============================== -->
+<script>
+  // Navbar scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+  });
+
+  // Smooth reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll(
+    '.package-card, .addon-card, .process-step, .value-card, .reason-item, .testimonial-card, .impact-metric, .csr-benefit'
+  ).forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+
+  // Counter animation for impact numbers
+  function animateCounter(el, target, suffix = '') {
+    const start = 0;
+    const duration = 2000;
+    const step = (timestamp) => {
+      if (!el._start) el._start = timestamp;
+      const progress = Math.min((timestamp - el._start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = Math.floor(eased * target);
+      el.textContent = current.toLocaleString() + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const text = el.textContent;
+        if (text.includes('12,000')) animateCounter(el, 12000, '+');
+        if (text.includes('85')) animateCounter(el, 85, '%');
+        if (text.includes('340')) { el.textContent = '0T'; animateCounter({...el, _start: null, textContent: '0T'}, 340, 'T'); el._start = null; animateCounter(el, 340, 'T'); }
+        if (text.includes('60')) animateCounter(el, 60, '+');
+        counterObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('.impact-num').forEach(el => counterObserver.observe(el));
+
+  // Active nav link highlight
+  const sections = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.getAttribute('id');
+    });
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.style.color = a.getAttribute('href') === `#${current}` ? 'var(--leaf)' : '';
+    });
+  });
+</script>
+
+</body>
+</html>
